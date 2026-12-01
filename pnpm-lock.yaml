@@ -211,8 +211,8 @@ importers:
   .:
     devDependencies:
       '@projectwallace/preset-oxlint':
-        specifier: ^0.0.11
-        version: 0.0.11(oxlint@1.95.0)
+        specifier: ^0.0.13
+        version: 0.0.13(oxlint@1.95.0)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.6
@@ -783,8 +783,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@projectwallace/preset-oxlint@0.0.11':
-    resolution: {integrity: sha512-hdrtBKSD3ctKkrug54PfHCJPl0jPs6Uw7Rdl/ZVGvim52jYUXp0lj2fTjEP9GVO1Hy3K/dyXKAeEvaFF1TlC4w==}
+  '@projectwallace/preset-oxlint@0.0.13':
+    resolution: {integrity: sha512-aVyVp2j1qjZEtKKyok2a5WYnArG+Hw1yjL/W0k2Q4sMzUMyt7z9iEg6aR9Nc0gVpknRsZfFRQrKQrZyq5n4pbQ==}
     peerDependencies:
       oxlint: ^1.0.0
 
@@ -2002,7 +2002,7 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.95.0':
     optional: true
 
-  '@projectwallace/preset-oxlint@0.0.11(oxlint@1.95.0)':
+  '@projectwallace/preset-oxlint@0.0.13(oxlint@1.95.0)':
     dependencies:
       oxlint: 1.95.0
 
