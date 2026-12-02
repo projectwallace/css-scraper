@@ -7,7 +7,9 @@ export function powerset<T>(items: T[]): T[][] {
 		for (let i = 0; i < n; i++) {
 			if (mask & (1 << i)) {
 				const item = items[i]
-				if (item !== undefined) subset.push(item)
+				if (item !== undefined) {
+					subset.push(item)
+				}
 			}
 		}
 		result.push(subset)
