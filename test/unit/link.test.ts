@@ -3,8 +3,9 @@ import { scrape_css } from '../../src/index.ts'
 import { fake_page, fake_response } from '../helpers/fakes.ts'
 
 const href = 'https://example.test/style.css'
-const css_response = (css = '.a {}') =>
-	fake_response({ url: href, headers: { 'content-type': 'text/css' }, text: css })
+function css_response(css = '.a {}') {
+	return fake_response({ url: href, headers: { 'content-type': 'text/css' }, text: css })
+}
 
 // Whether a disabled stylesheet is fetched is up to the browser (Chromium 153 does,
 // Chromium 156 does not), so fake both behaviours instead of depending on the installed one.

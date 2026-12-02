@@ -9,7 +9,9 @@ let server: FixtureServer
 let page: TestPage
 
 // Media-conditioned sheets come back in network arrival order, which is not guaranteed.
-const by_css = (a: CSSSource, b: CSSSource) => a.css.localeCompare(b.css)
+function by_css(a: CSSSource, b: CSSSource) {
+	return a.css.localeCompare(b.css)
+}
 
 beforeAll(async () => {
 	server = await createFixtureServer()

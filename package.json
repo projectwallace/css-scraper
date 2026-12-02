@@ -37,11 +37,12 @@
 		"test:matrix": "vitest --project=matrix",
 		"check": "tsc && tsc --project test",
 		"lint": "oxlint && oxfmt --check",
-		"knip": "knip"
+		"knip": "knip",
+		"precommit": "pnpm test --run && pnpm lint && pnpm knip && pnpm check"
 	},
 	"devDependencies": {
-		"@projectwallace/preset-oxlint": "^0.0.11",
-		"@types/node": "^26.6.5",
+		"@projectwallace/preset-oxlint": "^0.0.13",
+		"@types/node": "^26.6.10",
 		"@vitest/coverage-v8": "^5.0.5",
 		"knip": "^6.43.0",
 		"oxfmt": "^0.80.0",

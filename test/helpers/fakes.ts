@@ -30,7 +30,9 @@ export function fake_response(init: FakeResponseInit = {}): ResponseLike {
 		headers: () => headers,
 		request: () => request,
 		text: () => {
-			if (typeof text === 'function') return text()
+			if (typeof text === 'function') {
+				return text()
+			}
 			return Promise.resolve(text)
 		},
 	}
@@ -61,7 +63,9 @@ function fake_frame(init: FakeFrameInit, default_url: () => string): FrameLike {
 			if (fn !== (read_page_css as unknown)) {
 				return Promise.reject(new Error('fake frame can only evaluate read_page_css'))
 			}
-			if (init.error) return Promise.reject(init.error)
+			if (init.error) {
+				return Promise.reject(init.error)
+			}
 			return Promise.resolve((init.dom_entries ?? []) as never)
 		},
 	}
@@ -79,13 +83,17 @@ export function fake_page(init: FakePageInit = {}): PageLike {
 			current_url = url
 			const result = await init.goto?.(url, options)
 			for (const response of init.responses ?? []) {
-				for (const listener of response_listeners) listener(response)
+				for (const listener of response_listeners) {
+					listener(response)
+				}
 			}
 			return result
 		},
 		frames: () => frames,
 		on(event, listener) {
-			if (event === 'response') response_listeners.add(listener as (response: ResponseLike) => void)
+			if (event === 'response') {
+				response_listeners.add(listener as (response: ResponseLike) => void)
+			}
 			return this
 		},
 	}

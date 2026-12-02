@@ -4,8 +4,12 @@ import { INGREDIENTS } from './ingredients.ts'
 let counter = 0
 
 function content_type_for(path: string): string {
-	if (path.endsWith('.css')) return 'text/css'
-	if (path.endsWith('.js')) return 'text/javascript'
+	if (path.endsWith('.css')) {
+		return 'text/css'
+	}
+	if (path.endsWith('.js')) {
+		return 'text/javascript'
+	}
 	return 'text/plain'
 }
 
@@ -17,7 +21,9 @@ function content_type_for(path: string): string {
 export function composePage(server: FixtureServer, ids: string[]): string {
 	const chosen = ids.map((id) => {
 		const ingredient = INGREDIENTS.find((candidate) => candidate.id === id)
-		if (!ingredient) throw new Error(`Unknown ingredient: ${id}`)
+		if (!ingredient) {
+			throw new Error(`Unknown ingredient: ${id}`)
+		}
 		return ingredient
 	})
 

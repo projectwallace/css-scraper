@@ -7,12 +7,13 @@ import {
 } from '../../src/index.ts'
 import { fake_page, fake_response } from '../helpers/fakes.ts'
 
-const unreadable_response = (url: string) =>
-	fake_response({
+function unreadable_response(url: string) {
+	return fake_response({
 		url,
 		headers: { 'content-type': 'text/css' },
 		text: () => Promise.reject(new Error('body read failed')),
 	})
+}
 
 describe('navigation', () => {
 	test('scrape_css rejects with the error of a failed page.goto()', async () => {

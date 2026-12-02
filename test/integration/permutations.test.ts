@@ -11,7 +11,9 @@ const combos = powerset(INGREDIENTS.map((ingredient) => ingredient.id))
 
 function ingredient_by_id(id: string) {
 	const ingredient = INGREDIENTS.find((candidate) => candidate.id === id)
-	if (!ingredient) throw new Error(`Unknown ingredient: ${id}`)
+	if (!ingredient) {
+		throw new Error(`Unknown ingredient: ${id}`)
+	}
 	return ingredient
 }
 
